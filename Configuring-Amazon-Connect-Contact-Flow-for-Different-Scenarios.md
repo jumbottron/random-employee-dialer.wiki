@@ -48,6 +48,64 @@ Here’s an example of how you might set this up in the Amazon Connect contact f
    - **Retry:** Optionally, allow a retry by looping back to the "GetInput" block.
    - **Escalate:** Optionally route to voicemail or supervisor.
 
+## Example JSON for Contact Flow
+Here's a simplified JSON example of how the contact flow might be structured. Note that you will create this using the contact flow editor in Amazon Connect.
+
+```{
+  "Version": "2019-10-01",
+  "StartAction": "GetInput",
+  "Actions": {
+    "GetInput": {
+      "Type": "GetCustomerInput",
+      "Description": "Get user input",
+      "Properties": {
+        "Timeout": 10,
+        "Prompts": ["Press 1 to confirm you are working on the task."],
+        "InputType": "DTMF"
+      },
+      "Transitions": {
+        "NextAction": "CheckInput"
+      }
+    },
+    "CheckInput": {
+      "Type": "CheckContactAttributes",
+      "Description": "Check the input",
+      "Conditions": [
+        {
+          "Attribute": "UserInput",
+          "Value": "1",
+          "NextAction": "CorrectResponse"
+        }
+      ],
+      "DefaultAction": "IncorrectResponse"
+    },
+    "CorrectResponse": {
+      "Type": "SetAttributes",
+      "Description": "Handle correct input",
+      "Attributes": {
+        "ResponseStatus": "Confirmed"
+      },
+      "NextAction": "ThankYouPrompt"
+    },
+    "ThankYouPrompt": {
+      "Type": "PlayPrompt",
+      "Description": "Thank user",
+      "Prompts": ["Thank you for your confirmation."],
+      "NextAction": "Terminate"
+    },
+    "IncorrectResponse": {
+      "Type": "PlayPrompt",
+      "Description": "Handle incorrect input or no input",
+      "Prompts": ["We did not receive a valid response. Please try again later."],
+      "NextAction": "Terminate"
+    },
+    "Terminate": {
+      "Type": "Terminate",
+      "Description": "End the call"
+    }
+  }
+}
+```
 ### Logging and Monitoring
 
 - **CloudWatch Logs:** You can configure Amazon Connect to log contact flow events to CloudWatch for monitoring and troubleshooting.
