@@ -1,30 +1,36 @@
-
-#### Amazon Connect Configuration
-**Page Title: Amazon Connect Configuration**
-
-```markdown
 # Amazon Connect Configuration
 
-Amazon Connect is used to handle outbound calls to employees. Follow these steps to configure Amazon Connect.
+This page describes how to configure Amazon Connect for the Random Employee Dialer project.
 
-## Step 1: Create an Amazon Connect Instance
+## 1. Set Up Amazon Connect Instance
 
-1. Log in to the AWS Management Console.
-2. Navigate to Amazon Connect.
-3. Create a new instance with the required details.
+- Log in to the AWS Management Console.
+- Navigate to Amazon Connect.
+- Click on "Create an instance."
+- Follow the prompts to set up your instance, including configuring the telephony options and choosing a region.
 
-## Step 2: Set Up an IVR (Interactive Voice Response)
+## 2. Create a Contact Flow
 
-1. Access the Amazon Connect instance.
-2. Create a contact flow with the following blocks:
-   - **Play prompt**: A greeting message.
-   - **Get customer input**: Ask the employee to press a number to confirm they are available.
-   - **Branch based on input**: Direct the call based on the input received.
-3. Save the contact flow and note the Contact Flow ID.
+- In the Amazon Connect console, go to the "Contact flows" section.
+- Click "Create contact flow."
+- Use the visual editor to design the flow. You can include prompts and actions based on how you want the call to be handled.
+- Save the contact flow and note its Contact Flow ID.
 
-## Step 3: Set Up Phone Numbers
+## 3. Claim a Phone Number
 
-1. Claim a new phone number.
-2. Assign the contact flow to this phone number.
+- In the Amazon Connect console, go to the "Phone numbers" section.
+- Click "Claim a number."
+- Choose a phone number from the available options and claim it.
+- Assign the phone number to the contact flow you created.
 
-For handling different responses, refer to the [Handling Button Presses](./Handling-Button-Presses) page.
+## 4. Update Lambda Function
+
+Ensure that the `initiate_call.py` Lambda function includes the correct Contact Flow ID and phone number:
+
+```python
+response = connect_client.start_outbound_voice_contact(
+    DestinationPhoneNumber=employee_number,
+    ContactFlowId='YOUR_CONTACT_FLOW_ID',  # Update with your Contact Flow ID
+    InstanceId='YOUR_INSTANCE_ID',
+    SourcePhoneNumber='YOUR_SOURCE_PHONE_NUMBER'  # Update with your phone number
+)
