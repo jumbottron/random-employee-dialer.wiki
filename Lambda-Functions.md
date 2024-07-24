@@ -1,8 +1,10 @@
 # Lambda Functions
 
-This project uses two Lambda functions: one to fetch a random employee and another to initiate a call.
+This page describes the Lambda functions used in the Random Employee Dialer project.
 
-## Fetch Random Employee
+## 1. `get_random_employee.py`
+
+This Lambda function retrieves a random employee from the DynamoDB table.
 
 **File**: `get_random_employee.py`
 
@@ -13,18 +15,22 @@ import random
 def lambda_handler(event, context):
     dynamodb = boto3.resource('dynamodb')
     table = dynamodb.Table('Employees')
+
+    # Scan the table and get all employees
     response = table.scan()
     employees = response['Items']
-    
-    if not employees:
+
+    # Choose a random employee
+    if employees:
+        employee = random.choice(employees)
+        return {
+            'statusCode': 200,
+            'body': {
+                'PhoneNumber': employee['PhoneNumber']
+            }
+        }
+    else:
         return {
             'statusCode': 404,
             'body': 'No employees found'
         }
-    
-    random_employee = random.choice(employees)
-    
-    return {
-        'statusCode': 200,
-        'body': random_employee
-    }
