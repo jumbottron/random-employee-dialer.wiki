@@ -15,6 +15,7 @@ Welcome to the Random Employee Dialer project! This project uses AWS services to
 # [[Lambda Functions]]
 # [[API Gateway Setup]]
 # [[CloudWatch Events]]
+# [[IAM Roles and Policies]]
 # [[Handling Button Presses]]
 # [[Logging and Monitoring]]
 
