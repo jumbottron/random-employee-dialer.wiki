@@ -1,0 +1,49 @@
+Lambda Functions
+This page describes the Lambda functions used in the Random Employee Dialer project.
+
+1. get_random_employee.py
+This Lambda function selects a random employee from the DynamoDB table.
+
+<pre>
+import boto3
+import random
+
+def lambda_handler(event, context):
+    dynamodb = boto3.resource('dynamodb')
+    table = dynamodb.Table('Employees')
+    
+    response = table.scan()
+    employees = response['Items']
+    
+    if not employees:
+        return {'statusCode': 404, 'body': 'No employees found'}
+    
+    selected_employee = random.choice(employees)
+    
+    return {
+        'statusCode': 200,
+        'body': selected_employee
+    }
+</pre>
+2. initiate_call.py
+This Lambda function initiates a call to the selected employee using Amazon Connect.
+
+<pre>
+import boto3
+
+def lambda_handler(event, context):
+    connect_client = boto3.client('connect')
+    
+    employee_number = event['phone_number']
+    response = connect_client.start_outbound_voice_contact(
+        DestinationPhoneNumber=employee_number,
+        ContactFlowId='YOUR_CONTACT_FLOW_ID',  # Update with your Contact Flow ID
+        InstanceId='YOUR_INSTANCE_ID',
+        SourcePhoneNumber='YOUR_SOURCE_PHONE_NUMBER'  # Update with your phone number
+    )
+    
+    return {
+        'statusCode': 200,
+        'body': response
+    }
+</pre>
