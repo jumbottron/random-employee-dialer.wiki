@@ -16,4 +16,4 @@ Welcome to the Random Employee Dialer project! This project uses AWS services to
 2. [Amazon Connect Configuration](./Amazon-Connect-Configuration)
 3. [Lambda Functions](./Lambda-Functions)
 4. [API Gateway Setup](./API-Gateway-Setup)
-5. [CloudWatch Events](./
+5. [CloudWatch Events](./CloudWatch-Events)
