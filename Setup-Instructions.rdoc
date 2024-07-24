@@ -1,0 +1,37 @@
+# Setup Instructions
+
+Follow these steps to set up the Random Employee Dialer project.
+
+## Prerequisites
+
+1. AWS Account
+2. GitHub Account
+
+## Steps
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/YOUR_USERNAME/random-employee-dialer.git
+   cd random-employee-dialer
+   ```
+
+2. **Create DynamoDB Table**:
+   - Table Name: `Employees`
+   - Primary Key: `EmployeeID` (String)
+
+3. **Deploy Lambda Functions**:
+   - `get_random_employee.py`
+   - `initiate_call.py`
+
+4. **Configure Amazon Connect**:
+   - Set up an instance.
+   - Create a contact flow.
+   - Claim a phone number and assign the contact flow.
+
+5. **Set Up API Gateway**:
+   - Create resources and methods to trigger Lambda functions.
+
+6. **Create CloudWatch Event Rule**:
+   - Schedule the Lambda function to run at specified intervals.
+
+For detailed steps, refer to the [Amazon Connect Configuration](./Amazon-Connect-Configuration) and [Lambda Functions](./Lambda-Functions) pages.
