@@ -1,5 +1,0 @@
-== Setup Instructions ==
-
-Follow these steps to set up the Random Employee Dialer project.
-
-
