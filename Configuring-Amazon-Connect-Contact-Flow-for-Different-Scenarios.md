@@ -47,3 +47,15 @@ Here’s an example of how you might set this up in the Amazon Connect contact f
    - **Play Prompt:** "We did not receive a valid response. Please try again later."
    - **Retry:** Optionally, allow a retry by looping back to the "GetInput" block.
    - **Escalate:** Optionally route to voicemail or supervisor.
+
+### Logging and Monitoring
+
+- **CloudWatch Logs:** You can configure Amazon Connect to log contact flow events to CloudWatch for monitoring and troubleshooting.
+- **DynamoDB:** You can log responses to a DynamoDB table for later analysis.
+
+### Summary
+
+- **Correct Response:** When the employee presses the correct button, the system confirms their response and logs it if needed.
+- **Incorrect Response or No Answer:** The system plays a message indicating the invalid input or lack of response, optionally allows a retry, and can escalate the call to a supervisor or voicemail.
+
+By setting up these configurations, you can ensure that your system handles different scenarios appropriately and logs necessary information for monitoring and analysis.
